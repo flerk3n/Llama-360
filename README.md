@@ -7,11 +7,11 @@
 
 [Run it](#run-it) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [API](#api) &nbsp;·&nbsp; [Design](#the-design)
 
-![React 18](https://img.shields.io/badge/React_18-24124D?logo=react&logoColor=F6B51E)
-![Vite](https://img.shields.io/badge/Vite-24124D?logo=vite&logoColor=F6B51E)
-![Flask](https://img.shields.io/badge/Flask-24124D?logo=flask&logoColor=F6B51E)
-![Ollama](https://img.shields.io/badge/Ollama-24124D?logo=ollama&logoColor=F6B51E)
-![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-24124D?logo=firebase&logoColor=F6B51E)
+![React 18](https://img.shields.io/badge/React_18-0E1B57?logo=react&logoColor=86AEFF)
+![Vite](https://img.shields.io/badge/Vite-0E1B57?logo=vite&logoColor=86AEFF)
+![Flask](https://img.shields.io/badge/Flask-0E1B57?logo=flask&logoColor=86AEFF)
+![Ollama](https://img.shields.io/badge/Ollama-0E1B57?logo=ollama&logoColor=86AEFF)
+![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-0E1B57?logo=firebase&logoColor=86AEFF)
 
 </div>
 
@@ -36,7 +36,7 @@ Banks stamp test notes **SPECIMEN**. Synthetic customers are the same idea, so e
 
 ### Four data products
 
-<img src="docs/series.png" alt="Customer 360 in marigold, Loan Eligibility in green, Fraud Detection in coral and Churn Prediction in blue." width="100%">
+<img src="docs/series.png" alt="Customer 360 in blue, Loan Eligibility in green, Fraud Detection in coral and Churn Prediction in marigold." width="100%">
 
 ## Run it
 
@@ -106,8 +106,8 @@ flowchart LR
         gemma
         phi
     end
-    classDef ink fill:#24124D,stroke:#24124D,color:#fff
-    classDef gold fill:#F6B51E,stroke:#F6B51E,color:#24124D
+    classDef ink fill:#0E1B57,stroke:#0E1B57,color:#fff
+    classDef gold fill:#86AEFF,stroke:#86AEFF,color:#0E1B57
     class studio,api ink
     class gemma,phi,you,out gold
 ```

@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 /* Inks. Registered so a change of denomination repaints smoothly. */
-@property --ground { syntax: '<color>'; inherits: true; initial-value: #f6b51e; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #24124d; }
-@property --second { syntax: '<color>'; inherits: true; initial-value: #d61f69; }
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #86aeff; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0e1b57; }
+@property --second { syntax: '<color>'; inherits: true; initial-value: #c9330a; }
 
-:root, [data-note='customer_360'] { --ground: #f6b51e; --ink: #24124d; --second: #d61f69; }
+:root, [data-note='customer_360'] { --ground: #86aeff; --ink: #0e1b57; --second: #c9330a; }
 [data-note='loan_eligibility'] { --ground: #5ccb9b; --ink: #082f35; --second: #d8322f; }
 [data-note='fraud_detection'] { --ground: #ff8f8a; --ink: #420a2c; --second: #1d45c4; }
-[data-note='churn_prediction'] { --ground: #9db6ff; --ink: #111f5e; --second: #d9400f; }
+[data-note='churn_prediction'] { --ground: #f6b51e; --ink: #24124d; --second: #d61f69; }
 
 :root {
   --paper: #f5f4fb;
@@ -23,7 +23,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { font-family: var(--sans); background: var(--paper); color: #24124d; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--sans); background: var(--paper); color: #0e1b57; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   [data-note] { transition: --ground 0.9s var(--out), --ink 0.9s var(--out), --second 0.9s var(--out); }
   ::selection { background: var(--ink); color: var(--ground); }
   :focus-visible { outline: 3px solid var(--second); outline-offset: 3px; border-radius: 4px; }
