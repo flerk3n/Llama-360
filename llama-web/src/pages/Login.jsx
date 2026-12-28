@@ -1,75 +1,58 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { signInWithPopup } from 'firebase/auth'
-import { auth, provider } from '../auth/firebaseConfig'
+import { auth, isAuthConfigured, provider } from '../auth/firebaseConfig'
+import Guilloche from '../components/Guilloche'
+import Logo from '../components/Logo'
 
-function Login() {
+const REASONS = {
+  'auth/popup-closed-by-user': 'The Google window was closed before you finished. Try again when you’re ready.',
+  'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site, then try again.',
+  'auth/network-request-failed': 'Google couldn’t be reached. Check your connection and try again.',
+}
+
+export default function Login({ onGuest }) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleGoogleSignIn = async () => {
+  const signIn = async () => {
+    setLoading(true)
+    setError('')
     try {
-      setLoading(true)
-      setError('')
-      
-      // Ensure we're requesting proper scopes for Google profile
-      provider.setCustomParameters({
-        prompt: 'select_account',
-        access_type: 'offline'
-      })
-      
-      const result = await signInWithPopup(auth, provider)
-      console.log("Sign-in successful", result)
-      console.log("User profile photo:", result.user.photoURL)
-      
-    } catch (error) {
-      console.error('Error signing in with Google:', error)
-      setError('Failed to sign in with Google. Please try again.')
-    } finally {
+      await signInWithPopup(auth, provider)
+    } catch (e) {
+      setError(REASONS[e.code] ?? 'Google sign-in didn’t go through. Please try again.')
       setLoading(false)
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      <div className="glass w-full max-w-md rounded-2xl p-8">
-        <div className="text-center">
-          <div className="mb-6 flex justify-center">
-            <img 
-              src="/images/logohome.png" 
-              alt="Llama 360 Logo" 
-              className="h-32 w-32 object-contain filter drop-shadow-lg"
-            />
-          </div>
-          <h1 className="text-3xl font-poppins font-bold text-white">Welcome to Llama 360</h1>
-          <p className="mt-2 text-gray-300">Sign in to continue</p>
-        </div>
-
-        {error && (
-          <div className="mt-4 rounded-md bg-red-900/50 p-4 backdrop-blur-sm">
-            <p className="text-sm text-red-200">{error}</p>
-          </div>
-        )}
-
-        <button
-          onClick={handleGoogleSignIn}
-          disabled={loading}
-          className="glass-hover mt-6 flex w-full items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-white shadow-sm"
-        >
-          {loading ? (
-            <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
-          ) : (
-            <svg className="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-              <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
-              <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
-              <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
-              <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+    <main className="login" data-note="customer_360">
+      <section className="login-form">
+        <Link to="/" className="logo-link" aria-label="Llama 360 home"><Logo /></Link>
+        <div>
+          <h1>Come in, the press is warm.</h1>
+          <p>Sign in to run your use cases through the Llama 360 API, or look around with simulated data.</p>
+          {error && <p className="alert" role="alert">{error}</p>}
+          <button type="button" className="btn btn-solid btn-wide" onClick={signIn} disabled={loading || !isAuthConfigured}>
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20H24v8h11.3A12 12 0 1 1 32 15l5.6-5.6A20 20 0 1 0 43.6 20z" />
+              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 32 15l5.6-5.6A20 20 0 0 0 6.3 14.7z" />
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z" />
+              <path fill="#1976D2" d="M43.6 20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.300-.1-2.700-.4-4z" />
             </svg>
+            {loading ? 'Waiting for Google…' : 'Continue with Google'}
+          </button>
+          <button type="button" className="btn btn-line btn-wide" onClick={onGuest}>Look around as a guest</button>
+          {!isAuthConfigured && (
+            <p className="hint">Google sign-in is off because this build has no Firebase keys. Add them to <code>llama-web/.env</code> to switch it on.</p>
           )}
-          Sign in with Google
-        </button>
-      </div>
-    </div>
+        </div>
+      </section>
+      <section className="login-art" aria-hidden="true">
+        <Guilloche seed="come in" density={1} className="login-rosette" />
+        <span className="llama"><i className="llama-weave" /><i className="llama-ink" /></span>
+      </section>
+    </main>
   )
 }
-
-export default Login

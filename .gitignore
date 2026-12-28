@@ -38,6 +38,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!llama-web/src/lib/
 lib64/
 parts/
 sdist/

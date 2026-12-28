@@ -1,70 +1,20 @@
-import { useState, useEffect } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from './auth/firebaseConfig'
-import Login from './pages/Login'
-import Welcome from './pages/Welcome'
+import { lazy, Suspense } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Landing from './pages/Landing'
 
-function App() {
-  const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+// Firebase only loads with the app itself, never on the landing page.
+const Workspace = lazy(() => import('./pages/Workspace'))
 
-  useEffect(() => {
-    console.log("App mounting...")
-    try {
-      const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-        console.log("Auth state changed:", currentUser ? "User logged in" : "No user")
-        setUser(currentUser)
-        setLoading(false)
-      }, (authError) => {
-        console.error("Auth error:", authError)
-        setError("Authentication error: " + authError.message)
-        setLoading(false)
-      })
-
-      return () => unsubscribe()
-    } catch (e) {
-      console.error("Error in auth setup:", e)
-      setError("Error setting up authentication: " + e.message)
-      setLoading(false)
-    }
-  }, [])
-
-  if (error) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-red-50">
-        <div className="rounded-lg bg-white p-8 shadow-lg">
-          <h1 className="text-xl font-bold text-red-600">Error</h1>
-          <p className="mt-2 text-gray-700">{error}</p>
-          <p className="mt-4 text-sm text-gray-500">
-            Check console for more details and make sure your Firebase config is correct.
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
-      </div>
-    )
-  }
-
+export default function App() {
   return (
-    <Routes>
-      <Route 
-        path="/" 
-        element={user ? <Navigate to="/welcome" /> : <Login />} 
-      />
-      <Route 
-        path="/welcome" 
-        element={user ? <Welcome user={user} /> : <Navigate to="/" />} 
-      />
-    </Routes>
+    <Suspense fallback={<div className="screen-wait" role="status">Opening the studio…</div>}>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Workspace view="login" />} />
+        <Route path="/studio" element={<Workspace view="studio" />} />
+        <Route path="/welcome" element={<Navigate to="/studio" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   )
 }
-
-export default App

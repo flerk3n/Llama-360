@@ -3,7 +3,9 @@
  */
 class DataBuilderService {
   constructor() {
-    this.baseUrl = 'http://localhost:5000';
+    // VITE_API_URL includes the /api suffix, e.g. http://localhost:5000/api
+    const url = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+    this.baseUrl = url.replace(/\/api\/?$/, '');
     this.apiVersion = '/api';
   }
 
@@ -13,7 +15,9 @@ class DataBuilderService {
    */
   async checkHealth() {
     try {
-      const response = await fetch(`${this.baseUrl}${this.apiVersion}/health`);
+      const response = await fetch(`${this.baseUrl}${this.apiVersion}/health`, {
+        signal: AbortSignal.timeout(4000),
+      });
       
       if (!response.ok) {
         throw new Error(`Server returned status code ${response.status}`);
@@ -21,7 +25,6 @@ class DataBuilderService {
       
       return await response.json();
     } catch (error) {
-      console.error('Health check failed:', error);
       throw error;
     }
   }
@@ -152,6 +155,7 @@ class DataBuilderService {
    * @returns {string} Full URL
    */
   getFullReportUrl(reportPath) {
+    if (/^(blob|https?):/.test(reportPath)) return reportPath;
     return `${this.baseUrl}${reportPath}`;
   }
 }
